@@ -630,6 +630,8 @@ html.mopen{overflow:hidden}
 .copy{margin-left:auto;flex:none;min-height:2.4rem;padding:.3rem .75rem;border:1px solid var(--line);border-radius:.4rem;background:#fff;font-size:.82rem;font-weight:700;color:var(--muted);transition:border-color .16s,color .16s}
 .copy:hover{border-color:#566d2e;color:var(--ink)}
 .copy.ok{background:var(--leaf);border-color:var(--leaf);color:var(--ink)}
+.citem .call{display:inline-flex;align-items:center;justify-content:center;min-width:4.2rem;font-size:.82rem;overflow-wrap:normal}
+@media(max-width:570px){.citem{gap:.8rem}.citem a:not(.copy){font-size:.98rem;overflow-wrap:normal}.copy{padding:.3rem .6rem}}
 .loc{padding:1.85rem;background:#293025;color:#f7f9f1;border-radius:.75rem}
 .loc>.icon{width:2rem;height:2rem;margin-bottom:.85rem;color:var(--leaf)}
 .loc .kicker{color:#c7d8a7;font-size:.8rem}
@@ -725,6 +727,9 @@ html.mopen{overflow:hidden}
 .vgo{display:inline-flex;align-items:center;gap:.35rem;color:#566d2e;font-size:.88rem;font-weight:700;white-space:nowrap}
 .vgo .icon{width:1rem;height:1rem}
 .vempty{padding:1.6rem 0 .4rem;color:var(--muted)}
+.vmore{display:flex;align-items:center;gap:.5rem;margin:1.3rem auto 0;min-height:2.8rem;padding:.55rem 1.2rem;border:1px solid var(--line);border-radius:.45rem;background:#fff;color:var(--ink);font-weight:700;font-size:.92rem;cursor:pointer;transition:border-color .16s}
+.vmore[hidden]{display:none}.vmore:hover{border-color:#77816b}
+.vmore span{padding:.1rem .5rem;border-radius:999px;background:var(--leaf);font-size:.78rem}
 .vlist [hidden],.vempty[hidden]{display:none}
 @media(max-width:900px){.dbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dbduo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.htags{max-width:none}.dbsteps{grid-template-columns:minmax(0,1fr)}}
@@ -903,8 +908,8 @@ $$('.wa').forEach(a=>{if(TFOK&&TFTRIG.test(a.dataset.msg||'')){a.classList.add('
     window.open(wa(L.join('\n')),'_blank','noopener');d.close()});
  }}
 /* ana sayfa yorum karuseli: önce online, sonra yüz yüze; durmadan yavaşça kendiliğinden kayar, sona gelince kesintisiz başa döner */
-{const T=$('#rvwT');if(T){
-  const R=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[...T.children],N=O.length,tabs=$$('.rvw-tabs button'),bar=$('#rvwBar');
+$$('.rvw-track').forEach(T=>{const S=T.closest('.rvw');{
+  const R=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[...T.children],N=O.length,tabs=[...S.querySelectorAll('.rvw-tabs button')],bar=S.querySelector('.rvw-bar i');
   O.slice(0,4).forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.classList.add('clone');k.querySelectorAll('button').forEach(b=>b.tabIndex=-1);T.appendChild(k)});
   const mark=()=>T.querySelectorAll('.rvc').forEach(c=>{const q=c.querySelector('.rvc-q'),b=c.querySelector('.rvc-more');if(q.clientHeight)b.hidden=q.scrollHeight<=q.clientHeight+2});
   const W=()=>O[1].offsetLeft-O[0].offsetLeft,loopW=()=>N*W();
@@ -920,7 +925,7 @@ $$('.wa').forEach(a=>{if(TFOK&&TFTRIG.test(a.dataset.msg||'')){a.classList.add('
   const auto=on=>T.classList.toggle('auto',on);
   const hold=(ms=6000)=>{paused=performance.now()+ms;auto(false)};
   const step=dir=>{if(!W())return;hold();if(dir<0&&T.scrollLeft<4)jump(loopW());T.scrollBy({left:dir*W()})};
-  $$('.rvw-nav').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
+  S.querySelectorAll('.rvw-nav').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
   tabs.forEach(b=>b.addEventListener('click',()=>{hold();const c=O.find(x=>x.dataset.g===b.dataset.g);T.scrollTo({left:c.offsetLeft-O[0].offsetLeft})}));
   if(!vis)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){mark();ui()}},{threshold:.2}).observe(T);
   ['pointerdown','touchstart','wheel','keydown'].forEach(e=>T.addEventListener(e,()=>hold(),{passive:true}));
@@ -938,9 +943,10 @@ $$('.wa').forEach(a=>{if(TFOK&&TFTRIG.test(a.dataset.msg||'')){a.classList.add('
   mark();addEventListener('resize',()=>{mark();ui()});document.fonts&&document.fonts.ready.then(mark);
   T.addEventListener('click',e=>{const b=e.target.closest('.rvc-more');if(!b||!rd)return;const a=b.closest('.rvc').cloneNode(true);a.querySelector('.rvc-more').remove();a.removeAttribute('aria-hidden');a.classList.remove('clone');
     $('#rvdC').replaceChildren(a);rd.showModal()});
-  if(rd){$('#rvdX').addEventListener('click',()=>rd.close());rd.addEventListener('click',e=>{if(e.target===rd)rd.close()});rd.addEventListener('close',()=>hold(2500))}
+  if(rd)rd.addEventListener('close',()=>hold(2500));
   ui();
- }}
+ }});
+{const rd=$('#rvd');if(rd){$('#rvdX').addEventListener('click',()=>rd.close());rd.addEventListener('click',e=>{if(e.target===rd)rd.close()})}}
 /* telefonda sabit WhatsApp düğmesi: ilk ekran geçilince belirir */
 {const fb=$('#wfab');if(fb){const t=()=>fb.classList.toggle('show',scrollY>(PAGE==='ana-sayfa'||!PAGE&&document.body.classList.contains('home')?520:260));addEventListener('scroll',t,{passive:true});t()}}
 /* geri sayım */
@@ -963,7 +969,7 @@ if($('#follow'))$('#follow').innerHTML=FOL.map(f=>{const msg=`Merhaba Ahmet Hoca
  return `<div class="opt${f.best?' best':''}">${f.best?'<span class="badge">En avantajlı</span>':''}<span class="t">${f.w} hafta</span><span class="p">${fmt(f.p)} TL</span><span class="m">Haftalık ${fmt(f.p/f.w)} TL</span><a class="button b-lime" target="_blank" rel="noopener" href="${wa(msg)}">Bu paketle başla</a></div>`}).join('');
 
 /* kopyala */
-$$('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopyalandı';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1600)}catch(e){b.textContent='Kopyalanamadı'}}));
+$$('button.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopyalandı';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1600)}catch(e){b.textContent='Kopyalanamadı'}}));
 
 /* belge büyütme */
 const lb=$('#lb');
@@ -1074,12 +1080,15 @@ const VQ=$('#vq'),VL=$$('#vlist li'),VC=$$('#vcats button');let vk='tumu';
 const vON=!!VQ;
 const norm=t=>t.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i'}[c]));
 VL.forEach(li=>li.dataset.n=norm(li.dataset.s));
-const vrun=()=>{const q=norm(VQ.value.trim()).split(/\s+/).filter(Boolean);let n=0;
-  VL.forEach(li=>{const ok=(vk==='tumu'||li.dataset.k.split(' ').includes(vk))&&q.every(w=>li.dataset.n.includes(w));li.hidden=!ok;if(ok)n++});
-  $('#vcount').textContent=n+' paylaşım';$('#vempty').hidden=n>0};
+const VMAX=12,VM=$('#vmore');let vall=false;
+const vrun=()=>{const q=norm(VQ.value.trim()).split(/\s+/).filter(Boolean);let n=0;const lim=vall||q.length?1e9:VMAX;
+  VL.forEach(li=>{const ok=(vk==='tumu'||li.dataset.k.split(' ').includes(vk))&&q.every(w=>li.dataset.n.includes(w));li.hidden=!ok||n>=lim;if(ok)n++});
+  $('#vcount').textContent=n+' paylaşım';$('#vempty').hidden=n>0;
+  if(VM){VM.hidden=n<=lim;VM.querySelector('span').textContent='+'+(n-VMAX)}};
+if(VM)VM.addEventListener('click',()=>{vall=true;vrun()});
 const VB=$('#vcats'),vend=()=>VB&&VB.classList.toggle('end',VB.scrollLeft+VB.clientWidth>=VB.scrollWidth-4);
 if(vON){VB.addEventListener('scroll',vend,{passive:true});addEventListener('resize',vend)}
-const vfilter=k=>{vk=VC.some(b=>b.dataset.k===k)?k:'tumu';VC.forEach(b=>{const on=b.dataset.k===vk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on&&VB.scrollWidth>VB.clientWidth)VB.scrollLeft=b.offsetLeft-(VB.clientWidth-b.offsetWidth)/2});vrun();vend()};
+const vfilter=k=>{vk=VC.some(b=>b.dataset.k===k)?k:'tumu';vall=false;VC.forEach(b=>{const on=b.dataset.k===vk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on&&VB.scrollWidth>VB.clientWidth)VB.scrollLeft=b.offsetLeft-(VB.clientWidth-b.offsetWidth)/2});vrun();vend()};
 VC.forEach(b=>b.addEventListener('click',()=>{vfilter(b.dataset.k);history.replaceState(null,'',PAGE?location.pathname+(vk==='tumu'?'':'#'+vk):'#videolar'+(vk==='tumu'?'':'/'+vk))}));
 if(vON)VQ.addEventListener('input',vrun);
 const T0=document.title,TT={'durus-bozuklugu':'Duruş Bozukluğu ve Postür Egzersizleri | Ahmet Alp',videolar:'Videolar: Duruş ve Egzersiz | Ahmet Alp',paketler:'Paketlerim | Ahmet Alp','ben-kimim':'Ben Kimim | Ahmet Alp',iletisim:'İletişim | Ahmet Alp'};
