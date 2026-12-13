@@ -521,6 +521,7 @@ html.mopen{overflow:hidden}
 .dbgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
 .dbc{display:grid;grid-template-columns:minmax(0,1fr) minmax(7.5rem,42%);grid-template-rows:auto auto 1fr;column-gap:1rem;row-gap:.3rem;padding:1.15rem 1.25rem 1.05rem;background:#fff;border:1px solid var(--line);border-radius:.85rem;scroll-margin:6rem;transition:box-shadow .4s,border-color .4s}
 .dbc h3{font:700 1.32rem/1.15 var(--display);letter-spacing:-.01em}
+.dbc{position:relative}.dbl::after{content:"";position:absolute;inset:0;border-radius:inherit}.dbc:has(.dbl):hover{border-color:#566d2e;box-shadow:0 .5rem 1.4rem -.6rem #16191430}.dbc:has(.dbl):hover .dbv{text-decoration-color:currentColor}
 .dbc p{color:var(--muted)}
 .dbc.hl{border-color:#566d2e;box-shadow:0 0 0 4px #d8f37799}
 .dbv{align-self:flex-start;margin-top:auto;padding-top:.65rem;color:#3d4834;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:.25rem;text-decoration-color:#88917e}
@@ -548,6 +549,18 @@ html.mopen{overflow:hidden}
 .htags{display:flex;flex-wrap:wrap;gap:.45rem;max-width:34rem;margin:1.15rem 0 0;padding:0;list-style:none}
 .htags a{display:inline-flex;align-items:center;min-height:2rem;padding:.25rem .72rem;border:1px solid #3d4338;border-radius:999px;color:#c9d1bf;font-size:.8rem;font-weight:700;line-height:1.2;transition:border-color .16s,color .16s}
 .htags a:hover{border-color:var(--leaf);color:var(--leaf)}
+.hquotes{margin:0 0 2rem}
+.hqhead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.hqhead h2{color:#aeb7a5;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
+.hqall{color:var(--leaf);font-size:.9rem;font-weight:700;white-space:nowrap}
+.hqall:hover{text-decoration:underline;text-underline-offset:.25rem}
+.hqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.hq{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;margin:0;padding:1.25rem 1.3rem;background:#1c1f1a;border:1px solid #3a3f35;border-radius:.7rem}
+.hq blockquote{margin:0;color:#eef1e8;font-size:1.02rem;line-height:1.5}
+.hq figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;font-size:.84rem;color:#9ea795}
+.hq figcaption b{color:#f6f7f1;font-size:.95rem}
+.hq .hqt{flex-basis:100%;color:var(--leaf);font-weight:700}
+@media(max-width:900px){.hqs{grid-template-columns:minmax(0,1fr);gap:.6rem}.hq{padding:1rem 1.1rem;gap:.6rem}.hq .hqt{flex-basis:auto}.hq .hqt::before{content:"· ";color:#9ea795}}
 .hprob{margin:-.3rem 0 2.2rem}
 .hprob h2{margin:0 0 .8rem;color:#aeb7a5;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
 .hprob .htags{max-width:none;margin:0;gap:.5rem}
@@ -600,12 +613,12 @@ html.mopen{overflow:hidden}
     <h2 class="dbt rv">En sık görülen duruş problemleri</h2>
     <p class="dbkey rv">Yeşil kesikli çizgi olması gereken hattı, turuncu ok ve noktalar bu hattan sapmayı gösterir. Turuncu kaslar gergin, mavi kaslar zayıf kaslardır.</p>
     <div class="dbgrid">
-      <article class="dbc rv" id="db-kamburluk"><h3>Kamburluk</h3><p>Sırtın öne doğru yuvarlanması</p><a class="dbv" href="/videolar/#durus">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/kamburluk-480.webp?v=2" srcset="/img/durus/kamburluk-240.webp?v=2 240w, /img/durus/kamburluk-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Kamburluk: üst sırtı öne yuvarlanmış 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 30%"></article>
-      <article class="dbc rv" id="db-boyun"><h3>Boyun öne kayması</h3><p>Başın omuzların önüne geçmesi</p><a class="dbv" href="/videolar/#durus">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/boyun-480.webp?v=2" srcset="/img/durus/boyun-240.webp?v=2 240w, /img/durus/boyun-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Boyun öne kayması: başı omuz hattının önüne geçmiş 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 25%"></article>
-      <article class="dbc rv" id="db-omuz"><h3>Öne düşük omuz</h3><p>Omuzların öne ve içe kapanması</p><a class="dbv" href="/videolar/#omuz">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/omuz-480.webp?v=2" srcset="/img/durus/omuz-240.webp?v=2 240w, /img/durus/omuz-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Öne düşük omuz: omuzları öne kapanmış 3D kas modeli, gergin göğüs kasları turuncu" loading="lazy" decoding="async" style="--op:50% 30%"></article>
-      <article class="dbc rv" id="db-bel"><h3>Aşırı bel çukuru</h3><p>Leğen kemiğinin öne devrilmesi</p><a class="dbv" href="/videolar/#bel-kalca">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/bel-480.webp?v=2" srcset="/img/durus/bel-240.webp?v=2 240w, /img/durus/bel-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Aşırı bel çukuru: leğen kemiği öne devrilmiş 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 45%"></article>
-      <article class="dbc rv" id="db-diz"><h3>Diz içe kapanması</h3><p>Çömelirken dizlerin içe kaçması</p><a class="dbv" href="/videolar/#diz">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/diz-480.webp?v=2" srcset="/img/durus/diz-240.webp?v=2 240w, /img/durus/diz-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Diz içe kapanması: çömelirken dizleri içe kaçan 3D kas modeli, önden görünüm" loading="lazy" decoding="async" style="--op:50% 65%"></article>
-      <article class="dbc rv" id="db-ayak"><h3>Ayağın içe basması</h3><p>Ayak kemerinin çökmesi</p><a class="dbv" href="/videolar/#ayak">Bu konudaki <span class="nw">videolar →</span></a><img class="dbimg" src="/img/durus/ayak-480.webp?v=2" srcset="/img/durus/ayak-240.webp?v=2 240w, /img/durus/ayak-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Ayağın içe basması: topukları dışa yatmış 3D kas modeli, arkadan görünüm" loading="lazy" decoding="async" style="--op:50% 75%"></article>
+      <article class="dbc rv" id="db-kamburluk"><h3><a class="dbl" href="/durus-bozuklugu/kamburluk/">Kamburluk</a></h3><p>Sırtın öne doğru yuvarlanması</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/kamburluk-480.webp?v=2" srcset="/img/durus/kamburluk-240.webp?v=2 240w, /img/durus/kamburluk-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Kamburluk: üst sırtı öne yuvarlanmış 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 30%"></article>
+      <article class="dbc rv" id="db-boyun"><h3><a class="dbl" href="/durus-bozuklugu/boyun-one-kaymasi/">Boyun öne kayması</a></h3><p>Başın omuzların önüne geçmesi</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/boyun-480.webp?v=2" srcset="/img/durus/boyun-240.webp?v=2 240w, /img/durus/boyun-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Boyun öne kayması: başı omuz hattının önüne geçmiş 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 25%"></article>
+      <article class="dbc rv" id="db-omuz"><h3><a class="dbl" href="/durus-bozuklugu/one-dusuk-omuz/">Öne düşük omuz</a></h3><p>Omuzların öne ve içe kapanması</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/omuz-480.webp?v=2" srcset="/img/durus/omuz-240.webp?v=2 240w, /img/durus/omuz-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Öne düşük omuz: omuzları öne kapanmış 3D kas modeli, gergin göğüs kasları turuncu" loading="lazy" decoding="async" style="--op:50% 30%"></article>
+      <article class="dbc rv" id="db-bel"><h3><a class="dbl" href="/durus-bozuklugu/asiri-bel-cukuru/">Aşırı bel çukuru</a></h3><p>Leğen kemiğinin öne devrilmesi</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/bel-480.webp?v=2" srcset="/img/durus/bel-240.webp?v=2 240w, /img/durus/bel-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Aşırı bel çukuru: leğen kemiği öne devrilmiş 3D kas modeli, yandan görünüm" loading="lazy" decoding="async" style="--op:50% 45%"></article>
+      <article class="dbc rv" id="db-diz"><h3><a class="dbl" href="/durus-bozuklugu/diz-ice-kapanmasi/">Diz içe kapanması</a></h3><p>Çömelirken dizlerin içe kaçması</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/diz-480.webp?v=2" srcset="/img/durus/diz-240.webp?v=2 240w, /img/durus/diz-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Diz içe kapanması: çömelirken dizleri içe kaçan 3D kas modeli, önden görünüm" loading="lazy" decoding="async" style="--op:50% 65%"></article>
+      <article class="dbc rv" id="db-ayak"><h3><a class="dbl" href="/durus-bozuklugu/ayak-ice-basmasi/">Ayağın içe basması</a></h3><p>Ayak kemerinin çökmesi</p><span class="dbv">Detaylı bilgi <span class="nw">→</span></span><img class="dbimg" src="/img/durus/ayak-480.webp?v=2" srcset="/img/durus/ayak-240.webp?v=2 240w, /img/durus/ayak-480.webp?v=2 480w" sizes="(max-width: 570px) 45vw, 11rem" width="480" height="600" alt="Ayağın içe basması: topukları dışa yatmış 3D kas modeli, arkadan görünüm" loading="lazy" decoding="async" style="--op:50% 75%"></article>
     </div>
 
     <h2 class="dbt rv">Nasıl çalışıyoruz?</h2>
@@ -626,6 +639,64 @@ html.mopen{overflow:hidden}
 
 
 </main>
+
+<!-- ÜCRETSİZ TANIŞMA FORMU -->
+<dialog class="tf" id="tfDlg" aria-labelledby="tfH">
+  <form class="tfin" id="tfForm" autocomplete="on">
+    <div class="tfhd"><div><p class="tfk">Ücretsiz · 1 dakika</p><h2 id="tfH">Tanışma görüşmesi</h2></div><button type="button" class="tfx" id="tfX" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p class="tfsub">Birkaç soruyu yanıtla, mesajın WhatsApp'ta hazır açılsın. Sen sadece gönder, ben de sana uygun görüşme saatlerini yazayım.</p>
+    <label class="tfl" for="tfAd">Adın</label>
+    <input class="tfi" id="tfAd" name="ad" type="text" autocomplete="given-name" placeholder="Adın" maxlength="40">
+    <fieldset class="tff"><legend class="tfl">Hedefin ne?</legend><div class="tfcs"><label class="tfc"><input type="radio" name="hedef" value="Duruşumu düzeltmek"><span>Duruşumu düzeltmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Ağrısız hareket etmek"><span>Ağrısız hareket etmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Güçlenmek, kas kazanmak"><span>Güçlenmek, kas kazanmak</span></label><label class="tfc"><input type="radio" name="hedef" value="Kilo vermek"><span>Kilo vermek</span></label><label class="tfc"><input type="radio" name="hedef" value="Sakatlık sonrası spora dönmek"><span>Sakatlık sonrası spora dönmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Sporda performansımı artırmak"><span>Sporda performansımı artırmak</span></label></div></fieldset>
+    <fieldset class="tff"><legend class="tfl">Ağrı ya da rahatsızlık hissettiğin bir bölge var mı? <small>Birden fazla seçebilirsin</small></legend><div class="tfcs"><label class="tfc"><input type="checkbox" name="bolge" value="Boyun"><span>Boyun</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Omuz"><span>Omuz</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Sırt"><span>Sırt</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Bel"><span>Bel</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Kalça"><span>Kalça</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Diz"><span>Diz</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Ayak / ayak bileği"><span>Ayak / ayak bileği</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Yok"><span>Yok</span></label></div></fieldset>
+    <fieldset class="tff"><legend class="tfl">Nasıl çalışmak istersin?</legend><div class="tfcs"><label class="tfc"><input type="radio" name="sekil" value="Online"><span>Online</span></label><label class="tfc"><input type="radio" name="sekil" value="Antalya'da yüz yüze"><span>Antalya'da yüz yüze</span></label><label class="tfc"><input type="radio" name="sekil" value="Henüz karar vermedim"><span>Henüz karar vermedim</span></label></div></fieldset>
+    <label class="tfl" for="tfNot">Eklemek istediğin bir şey var mı? <small>İsteğe bağlı</small></label>
+    <textarea class="tfi" id="tfNot" name="not" rows="2" maxlength="400" placeholder="Örn. masa başı çalışıyorum, akşamları boynum ağrıyor"></textarea>
+    <button type="submit" class="button b-lime tfgo"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'ta mesajı aç</button>
+    <p class="tfnote">Yazdıkların bu sitede saklanmaz, yalnızca WhatsApp mesajına eklenir.</p>
+  </form>
+</dialog>
+<a class="wfab wa" id="wfab" data-msg="Merhaba Ahmet Hocam, sitenizden yazıyorum. Bir sorum var." href="/iletisim/" aria-label="WhatsApp'tan yaz"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'tan yaz</a>
+
+<style>
+.tf{width:min(34rem,calc(100% - 2rem));max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:1rem;background:#fff;color:var(--ink);box-shadow:0 2rem 4rem -1rem #0008;overflow:auto;overscroll-behavior:contain}
+.tf::backdrop{background:#0b0d0acc;backdrop-filter:blur(2px)}
+.tf[open]{animation:tfin .28s ease}
+@keyframes tfin{from{opacity:0;transform:translateY(14px)}}
+.tfin{display:grid;gap:.55rem;padding:1.4rem 1.4rem 1.2rem}
+.tfhd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.tfk{color:#566d2e;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tf h2{margin-top:.2rem;font:700 clamp(1.7rem,4vw,2.1rem)/1.05 var(--display);letter-spacing:-.02em}
+.tfx{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink);cursor:pointer}
+.tfx:hover{border-color:#566d2e}
+.tfsub{margin-bottom:.35rem;color:var(--muted);font-size:.95rem;line-height:1.5}
+.tfl{display:block;margin-top:.55rem;font-weight:700;font-size:.95rem}
+.tfl small{color:var(--muted);font-weight:400;font-size:.82rem}
+.tff{margin:0;padding:0;border:0;min-width:0}
+.tff .tfl{margin-bottom:.45rem;padding:0}
+.tfi{width:100%;min-height:2.9rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem}
+textarea.tfi{min-height:4.2rem;resize:vertical;line-height:1.45}
+.tfi:focus{outline:0;border-color:#566d2e;box-shadow:0 0 0 3px #d8f37788;background:#fff}
+.tfcs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tfc{position:relative;cursor:pointer}
+.tfc input{position:absolute;opacity:0;width:1px;height:1px}
+.tfc span{display:inline-flex;align-items:center;min-height:2.5rem;padding:.35rem .85rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;color:#283120;transition:background .14s,border-color .14s,color .14s}
+.tfc:hover span{border-color:#566d2e}
+.tfc input:checked+span{background:var(--night);border-color:var(--night);color:var(--leaf)}
+.tfc input:focus-visible+span{outline:3px solid #9fbf3a;outline-offset:2px}
+.tfgo{margin-top:.9rem;width:100%;min-height:3.3rem}
+.tfnote{color:var(--muted);font-size:.8rem;text-align:center}
+@media(max-width:570px){.tf{width:100%;max-width:none;max-height:92svh;margin:auto 0 0;border-radius:1rem 1rem 0 0}.tf[open]{animation:tfup .3s ease}.tfin{padding:1.15rem 1.05rem calc(1rem + env(safe-area-inset-bottom))}}
+@keyframes tfup{from{transform:translateY(40%);opacity:.4}}
+.wfab{display:none}
+@media(max-width:760px){
+ .wfab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.15rem;border-radius:999px;background:var(--leaf);color:#1b2117;font:700 .95rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 .6rem 1.6rem -.3rem #0007,0 0 0 1px #00000014;opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .25s,transform .25s}
+ .wfab .icon{width:1.15rem;height:1.15rem}
+ .wfab.show{opacity:1;transform:none;pointer-events:auto}
+ html.mopen .wfab{opacity:0;pointer-events:none}
+ footer .foot{padding-bottom:4.6rem}
+}
+</style>
 
 <style>
 footer{border-top:1px solid var(--line);color:#5d6658;background:var(--paper)}
@@ -650,6 +721,25 @@ const wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
 const setWa=a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'};
 $$('.wa').forEach(setWa);
 
+/* ücretsiz tanışma formu: "ücretsiz tanışma" düğmeleri formu açar, form WhatsApp mesajını hazırlar */
+{const d=$('#tfDlg'),f=$('#tfForm');let intro='Merhaba Ahmet Hocam, ücretsiz tanışma görüşmesi almak istiyorum.';
+ if(d&&typeof d.showModal==='function'){
+  const TRIG=/ücretsiz tanışma|tanışma görüşmesi planlamak/i;
+  document.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a||!TRIG.test(a.dataset.msg||''))return;e.preventDefault();intro=a.dataset.msg;
+    if(document.documentElement.classList.contains('mopen'))$('#mpX').click();d.showModal();setTimeout(()=>$('#tfAd').focus({preventScroll:true}),40)});
+  $('#tfX').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  f.querySelectorAll('input[name="bolge"]').forEach(c=>c.addEventListener('change',()=>{if(!c.checked)return;
+    if(c.value==='Yok')f.querySelectorAll('input[name="bolge"]').forEach(o=>{if(o!==c)o.checked=false});else f.querySelector('input[name="bolge"][value="Yok"]').checked=false}));
+  f.addEventListener('submit',e=>{e.preventDefault();const g=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+    const ad=f.ad.value.trim(),not=f.not.value.trim(),L=[intro];
+    if(ad)L.push('Adım: '+ad);if(g('hedef').length)L.push('Hedefim: '+g('hedef')[0]);
+    if(g('bolge').length)L.push('Ağrı / rahatsızlık: '+g('bolge').join(', '));
+    if(g('sekil').length)L.push('Tercihim: '+g('sekil')[0]);if(not)L.push('Not: '+not);
+    window.open(wa(L.join('\n')),'_blank','noopener');d.close()});
+ }}
+/* telefonda sabit WhatsApp düğmesi: ilk ekran geçilince belirir */
+{const fb=$('#wfab');if(fb){const t=()=>fb.classList.toggle('show',scrollY>(PAGE==='ana-sayfa'||!PAGE&&document.body.classList.contains('home')?520:260));addEventListener('scroll',t,{passive:true});t()}}
 /* geri sayım */
 /* kontenjan kutucukları */
 if($('#seats')){const cap=CONFIG.capacity,full=Math.min(CONFIG.filled,cap),left=cap-full,el=$('#seats');
@@ -716,7 +806,8 @@ const TOOLS=[
 ];
 const ic=n=>`<svg class="icon"><use href="#${n}"/></svg>`;
 const TH=id=>PAGE?`/araclar/${id}/`:`#${id}`;
-const href=h=>{if(!PAGE)return'#'+h;const[a,b]=h.split('/');if(TOOLS.some(t=>t.id===a))return TH(a);return P2[a]!==undefined?P2[a]+(b?'#'+b:''):'/'};
+const DS={kamburluk:'kamburluk',boyun:'boyun-one-kaymasi',omuz:'one-dusuk-omuz',bel:'asiri-bel-cukuru',diz:'diz-ice-kapanmasi',ayak:'ayak-ice-basmasi'};
+const href=h=>{if(!PAGE)return'#'+h;const[a,b]=h.split('/');if(TOOLS.some(t=>t.id===a))return TH(a);if(a==='durus-bozuklugu'&&DS[b])return`/durus-bozuklugu/${DS[b]}/`;return P2[a]!==undefined?P2[a]+(b?'#'+b:''):'/'};
 $('#tmenu').innerHTML=TOOLS.map(t=>`<a role="menuitem" href="${TH(t.id)}" data-t="${t.id}">${ic(t.ic)}${t.name}</a>`).join('');
 if($('#chips'))$('#chips').innerHTML=TOOLS.map(t=>`<a href="${TH(t.id)}" data-t="${t.id}">${ic(t.ic)}${t.name}</a>`).join('');
 const tw=$('#tw'),tb=$('#tbtn');
