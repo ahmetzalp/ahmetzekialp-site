@@ -261,6 +261,58 @@ html.mopen{overflow:hidden}
 </style>
 
 
+<style>
+.rvw{margin-top:clamp(1.6rem,4vw,2.6rem)}
+.rvw-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:1.1rem}
+.rvw-k{display:flex;align-items:center;gap:.55rem;color:#566d2e;font:700 .8rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.rvw-k i{width:1.6rem;height:2px;background:#9fbf3a}
+.rvw h2{margin-top:.55rem;font:700 clamp(2rem,3.6vw,3rem)/1 var(--display);letter-spacing:-.03em}
+.rvw h2 em{display:inline-block;padding-right:.08em;color:#556f13;font-style:normal;transform:skewX(-8deg)}
+.rvw-ctl{display:flex;align-items:center;gap:.6rem}
+.rvw-tabs{display:flex;padding:.25rem;border:1px solid var(--line);border-radius:999px;background:#fff}
+.rvw-tabs button{display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:.3rem .95rem;border:0;border-radius:999px;background:transparent;color:#4b5545;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .25s,color .25s}
+.rvw-tabs button span{font-size:.75rem;color:#8a9383}
+.rvw-tabs button.on{background:var(--night);color:var(--leaf)}.rvw-tabs button.on span{color:#c0c7b7}
+.rvw-arr{display:flex;gap:.4rem}
+.rvw-nav{display:grid;place-items:center;width:2.9rem;height:2.9rem;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.rvw-nav:hover{background:var(--night);border-color:var(--night);color:var(--leaf)}.rvw-nav:active{transform:scale(.94)}
+.rvw-nav .icon{width:1.2rem;height:1.2rem}
+.rvw-vp{margin-inline:calc(-1*var(--rg,0px))}
+.rvw-track{--gap:1rem;display:flex;gap:var(--gap);margin:0;padding:.3rem var(--rg,0px) 1rem;scroll-padding-inline:var(--rg,0px);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.rvw-track::-webkit-scrollbar{display:none}
+.rvc{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start;display:flex}
+.rvc article{position:relative;display:flex;flex-direction:column;gap:.9rem;width:100%;padding:1.35rem 1.35rem 1.15rem;background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 1px 2px #1619140a;transition:transform .3s,box-shadow .3s,border-color .3s}
+.rvc article::before{content:"\201C";position:absolute;right:1.1rem;top:.35rem;font:700 4.2rem/1 Georgia,serif;color:#e4ecc9;pointer-events:none}
+.rvc article:hover{transform:translateY(-3px);border-color:#c9d3b6;box-shadow:0 1rem 2rem -1.2rem #16191440}
+.rvc-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.rvc-tag{display:inline-flex;align-items:center;min-height:1.6rem;padding:.1rem .6rem;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.02em}
+.rvc-online{background:var(--leaf);color:#1b2117}.rvc-yuz{background:var(--night);color:var(--leaf)}
+.rvc-d{color:#6a7562;font-size:.8rem;font-weight:700}
+.rvc-q{position:relative;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;color:#2b3326;font-size:1rem;line-height:1.55}
+.rvc-q p{display:inline}.rvc-q p+p::before{content:" "}
+.rvc-more{align-self:flex-start;margin-top:-.4rem;padding:0;border:0;background:none;color:#3d4f22;font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:.25rem;text-decoration-color:#9fbf3a;cursor:pointer}
+.rvc-more:hover{text-decoration-color:currentColor}
+.rvc footer{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin-top:auto;padding:.9rem 0 0;border:0;border-top:1px solid #edf0e7;background:none;color:inherit}
+.rvc-av{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#eef2e4;color:#3d4f22;font:700 .85rem/1 var(--display);letter-spacing:.04em}
+.rvc-who{display:grid;min-width:0}.rvc-who b{font-size:.96rem}.rvc-who small{color:#6a7562;font-size:.8rem}
+.rvc-x{margin-left:auto;padding:.1rem .55rem;border:1px solid var(--line);border-radius:999px;color:#4b5545;font-size:.72rem;font-weight:700}
+.rvw-ft{display:flex;align-items:center;gap:1.2rem;margin-top:.2rem}
+.rvw-bar{flex:1;height:3px;border-radius:3px;background:#e3e8da;overflow:hidden}
+.rvw-bar i{display:block;height:100%;width:0;background:#9fbf3a;border-radius:3px;transition:width .5s ease}
+.rvw-all{flex:none;color:#3d4f22;font-weight:700;font-size:.9rem}.rvw-all:hover{text-decoration:underline;text-underline-offset:.25rem}
+.rvd{width:min(36rem,calc(100% - 2rem));max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:1.2rem;background:#fff;color:var(--ink);box-shadow:0 2rem 4rem -1rem #0008;overflow:auto}
+.rvd::backdrop{background:#0b0d0ab3;backdrop-filter:blur(3px)}
+.rvd[open]{animation:tfin .3s ease}
+.rvd-in{padding:1.5rem 1.5rem 1.3rem;display:grid;gap:1rem}
+.rvd-in .rvc-q{display:block;-webkit-line-clamp:none;overflow:visible}
+.rvd-in .rvc-q p{display:block;margin-bottom:.7rem}.rvd-in .rvc-q p+p::before{content:none}
+.rvd-x{justify-self:end;margin:-.4rem -.4rem 0 0}
+.rvd .rvc{display:block}.rvd .rvc article{border:0;box-shadow:none;padding:0}.rvd .rvc article:hover{transform:none}.rvd .rvd-x{background:#f1f3ec;border-color:var(--line);color:var(--ink)}
+@media(max-width:1000px){.rvc{flex-basis:calc((100% - var(--gap))/2)}}
+@media(max-width:640px){.rvw-hd{align-items:flex-start}.rvw-ctl{width:100%;justify-content:space-between}.rvc{flex-basis:86%}.rvw-track{--gap:.75rem}.rvw-vp{--rg:1.3rem}.rvw-arr{display:none}}
+@media(max-width:570px){.rvw-vp{--rg:1.05rem}.rvc article{padding:1.15rem 1.1rem 1rem}}
+</style>
+
 <!-- İÇ SAYFA ORTAK -->
 <style>
 .inside{background:var(--paper)}
@@ -584,7 +636,7 @@ html.mopen{overflow:hidden}
 .dbn{display:grid;place-items:center;width:2.2rem;height:2.2rem;margin-bottom:.8rem;border-radius:.55rem;background:var(--night);color:var(--leaf);font:700 1.05rem/1 var(--display)}
 .dbsteps h3{margin-bottom:.3rem;font-size:1.08rem}
 .dbsteps p{color:var(--muted)}
-.dbduo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.9rem;margin-top:clamp(2.4rem,5vw,3.4rem)}
+.dbduo{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin-top:clamp(2.4rem,5vw,3.4rem)}
 .dbbox{padding:clamp(1.3rem,3vw,1.9rem);border-radius:1rem;background:#e9eddf;scroll-margin:6rem;transition:box-shadow .4s}
 .dbbox.hl{box-shadow:0 0 0 4px #d8f37799}
 .dbbox h2{margin-bottom:.55rem;font:700 clamp(1.45rem,2.3vw,1.9rem)/1.1 var(--display);letter-spacing:-.015em}
@@ -597,19 +649,22 @@ html.mopen{overflow:hidden}
 .htags{display:flex;flex-wrap:wrap;gap:.45rem;max-width:34rem;margin:1.15rem 0 0;padding:0;list-style:none}
 .htags a{display:inline-flex;align-items:center;min-height:2rem;padding:.25rem .72rem;border:1px solid #3d4338;border-radius:999px;color:#c9d1bf;font-size:.8rem;font-weight:700;line-height:1.2;transition:border-color .16s,color .16s}
 .htags a:hover{border-color:var(--leaf);color:var(--leaf)}
-.hquotes{margin:0 0 2rem}
-.hqhead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
-.hqhead h2{color:#aeb7a5;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
-.hqall{color:var(--leaf);font-size:.9rem;font-weight:700;white-space:nowrap}
-.hqall:hover{text-decoration:underline;text-underline-offset:.25rem}
-.hqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
-.hq{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;margin:0;padding:1.25rem 1.3rem;background:#1c1f1a;border:1px solid #3a3f35;border-radius:.7rem}
-.hq blockquote{margin:0;color:#eef1e8;font-size:1.02rem;line-height:1.5}
-.hq figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem;font-size:.84rem;color:#9ea795}
-.hq figcaption b{color:#f6f7f1;font-size:.95rem}
-.hq .hqt{flex-basis:100%;color:var(--leaf);font-weight:700}
-@media(max-width:900px){.hqs{grid-template-columns:minmax(0,1fr);gap:.6rem}.hq{padding:1rem 1.1rem;gap:.6rem}.hq .hqt{flex-basis:auto}.hq .hqt::before{content:"· ";color:#9ea795}}
-.hprob{margin:-.3rem 0 2.2rem}
+/* ana sayfa: kahraman alanı koyu, altı açık zemin */
+.hlow{position:relative;background:var(--paper);color:var(--ink);padding-block:clamp(1.4rem,3.5vw,2.4rem) .4rem;border-radius:1.5rem 1.5rem 0 0;box-shadow:0 -1px 0 #ffffff14}
+.hlow .hprob{margin-top:1.8rem}
+.hlow .chw{padding-top:0}
+.hlow .choice{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px #1619140a}
+.hlow .choice:hover{background:#fff;border-color:#8fa36a;box-shadow:0 .9rem 1.8rem -1rem #16191440}
+.hlow .cmain{background:linear-gradient(112deg,transparent 73%,#00000008 73%,#00000008 80%,transparent 80%),var(--leaf);border-color:#c9e05f}
+.hlow .cmain:hover{background-color:#e5fc93;border-color:#c9e05f}
+.hlow .cicon{background:#eef2e4;border-color:#dfe5d4;color:#283120}
+.hlow .cmain .cicon{background:#c3db6c;border-color:#a6bd58}
+.hlow .choice small{color:var(--muted)}.hlow .cmain small{color:#384322}
+.hlow .hprob h2{color:#6a7562}
+.hlow .htags a{border-color:var(--line);background:#fff;color:#283120}
+.hlow .htags a:hover{border-color:#566d2e;color:var(--ink)}
+@media(max-width:570px){.hlow{border-radius:1.15rem 1.15rem 0 0;padding-top:1.1rem}.hero .hin{padding-bottom:1.3rem}}
+.hprob{margin:1.6rem 0 2.2rem}
 .hprob h2{margin:0 0 .8rem;color:#aeb7a5;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
 .hprob .htags{max-width:none;margin:0;gap:.5rem}
 .hprob .htags a{min-height:2.45rem;padding:.35rem .95rem;font-size:.88rem}
@@ -659,52 +714,109 @@ html.mopen{overflow:hidden}
 
 <!-- ÜCRETSİZ TANIŞMA FORMU -->
 <dialog class="tf" id="tfDlg" aria-labelledby="tfH">
-  <form class="tfin" id="tfForm" autocomplete="on">
-    <div class="tfhd"><div><p class="tfk">Ücretsiz · 1 dakika</p><h2 id="tfH">Tanışma görüşmesi</h2></div><button type="button" class="tfx" id="tfX" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button></div>
-    <p class="tfsub">Birkaç soruyu yanıtla, mesajın WhatsApp'ta hazır açılsın. Sen sadece gönder, ben de sana uygun görüşme saatlerini yazayım.</p>
-    <label class="tfl" for="tfAd">Adın</label>
-    <input class="tfi" id="tfAd" name="ad" type="text" autocomplete="given-name" placeholder="Adın" maxlength="40">
-    <fieldset class="tff"><legend class="tfl">Hedefin ne?</legend><div class="tfcs"><label class="tfc"><input type="radio" name="hedef" value="Duruşumu düzeltmek"><span>Duruşumu düzeltmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Ağrısız hareket etmek"><span>Ağrısız hareket etmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Güçlenmek, kas kazanmak"><span>Güçlenmek, kas kazanmak</span></label><label class="tfc"><input type="radio" name="hedef" value="Kilo vermek"><span>Kilo vermek</span></label><label class="tfc"><input type="radio" name="hedef" value="Sakatlık sonrası spora dönmek"><span>Sakatlık sonrası spora dönmek</span></label><label class="tfc"><input type="radio" name="hedef" value="Sporda performansımı artırmak"><span>Sporda performansımı artırmak</span></label></div></fieldset>
-    <fieldset class="tff"><legend class="tfl">Ağrı ya da rahatsızlık hissettiğin bir bölge var mı? <small>Birden fazla seçebilirsin</small></legend><div class="tfcs"><label class="tfc"><input type="checkbox" name="bolge" value="Boyun"><span>Boyun</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Omuz"><span>Omuz</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Sırt"><span>Sırt</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Bel"><span>Bel</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Kalça"><span>Kalça</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Diz"><span>Diz</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Ayak / ayak bileği"><span>Ayak / ayak bileği</span></label><label class="tfc"><input type="checkbox" name="bolge" value="Yok"><span>Yok</span></label></div></fieldset>
-    <fieldset class="tff"><legend class="tfl">Nasıl çalışmak istersin?</legend><div class="tfcs"><label class="tfc"><input type="radio" name="sekil" value="Online"><span>Online</span></label><label class="tfc"><input type="radio" name="sekil" value="Antalya'da yüz yüze"><span>Antalya'da yüz yüze</span></label><label class="tfc"><input type="radio" name="sekil" value="Henüz karar vermedim"><span>Henüz karar vermedim</span></label></div></fieldset>
-    <label class="tfl" for="tfNot">Eklemek istediğin bir şey var mı? <small>İsteğe bağlı</small></label>
-    <textarea class="tfi" id="tfNot" name="not" rows="2" maxlength="400" placeholder="Örn. masa başı çalışıyorum, akşamları boynum ağrıyor"></textarea>
-    <button type="submit" class="button b-lime tfgo"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'ta mesajı aç</button>
+  <form class="tfw" id="tfForm" autocomplete="on" novalidate>
+    <header class="tfh">
+      <img class="tfav" src="/img/ahmet-alp-portre-480.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="tfh-t"><p class="tfk">Ücretsiz tanışma görüşmesi</p><h2 id="tfH">Seni biraz tanıyayım</h2></div>
+      <button type="button" class="tfx" id="tfX" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button>
+      <div class="tfprog" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+    <div class="tfbody">
+      <p class="tfstep" id="tfStep" aria-live="polite">Adım 1 / 3</p>
+      <fieldset class="tfv on" data-s="1"><legend class="tfq">Hedefin ne?</legend><div class="tfos"><label class="tfo"><input type="radio" name="hedef" value="Duruşumu düzeltmek"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-spine"/></svg></span><span class="tfo-t">Duruşumu düzeltmek</span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo"><input type="radio" name="hedef" value="Ağrısız hareket etmek"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-heart"/></svg></span><span class="tfo-t">Ağrısız hareket etmek</span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo"><input type="radio" name="hedef" value="Güçlenmek, kas kazanmak"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-str"/></svg></span><span class="tfo-t">Güçlenmek, kas kazanmak</span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo"><input type="radio" name="hedef" value="Kilo vermek"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-scale"/></svg></span><span class="tfo-t">Kilo vermek</span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo"><input type="radio" name="hedef" value="Sakatlık sonrası spora dönmek"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-trend"/></svg></span><span class="tfo-t">Sakatlık sonrası spora dönmek</span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo"><input type="radio" name="hedef" value="Sporda performansımı artırmak"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-ball"/></svg></span><span class="tfo-t">Sporda performansımı artırmak</span><span class="tfo-c" aria-hidden="true"></span></span></label></div></fieldset>
+      <fieldset class="tfv" data-s="2"><legend class="tfq">Ağrı ya da rahatsızlık hissettiğin bir bölge var mı?</legend><p class="tfhint">Birden fazla seçebilirsin. Yoksa geçebilirsin.</p><div class="tfchs"><label class="tfch"><input type="checkbox" name="bolge" value="Boyun"><span>Boyun</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Omuz"><span>Omuz</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Sırt"><span>Sırt</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Bel"><span>Bel</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Kalça"><span>Kalça</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Diz"><span>Diz</span></label><label class="tfch"><input type="checkbox" name="bolge" value="Ayak / ayak bileği"><span>Ayak / ayak bileği</span></label></div></fieldset>
+      <div class="tfv" data-s="3">
+        <fieldset class="tff"><legend class="tfq">Nasıl çalışmak istersin?</legend><div class="tfos tfos-w"><label class="tfo tfo-w"><input type="radio" name="sekil" value="Online"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-live"/></svg></span><span class="tfo-t">Online<small>Dünyanın her yerinden, canlı</small></span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo tfo-w"><input type="radio" name="sekil" value="Antalya&#x27;da yüz yüze"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-pin"/></svg></span><span class="tfo-t">Antalya&#x27;da yüz yüze<small>MACFit Erasta</small></span><span class="tfo-c" aria-hidden="true"></span></span></label><label class="tfo tfo-w"><input type="radio" name="sekil" value="Henüz karar vermedim"><span class="tfo-b"><span class="tfo-i"><svg class="icon"><use href="#i-msg"/></svg></span><span class="tfo-t">Henüz karar vermedim<small>Birlikte karar verelim</small></span><span class="tfo-c" aria-hidden="true"></span></span></label></div></fieldset>
+        <div class="tfrow"><label class="tfl" for="tfAd">Adın</label><input class="tfi" id="tfAd" name="ad" type="text" autocomplete="given-name" placeholder="Adın" maxlength="40"></div>
+        <div class="tfrow"><label class="tfl" for="tfNot">Eklemek istediğin bir şey <small>isteğe bağlı</small></label><textarea class="tfi" id="tfNot" name="not" rows="2" maxlength="400" placeholder="Örn. masa başı çalışıyorum, akşamları boynum ağrıyor"></textarea></div>
+        <p class="tfsum" id="tfSum"></p>
+      </div>
+    </div>
+    <div class="tfnav">
+      <button type="button" class="tfback" id="tfBack"><svg class="icon"><use href="#i-chev" transform="rotate(90 12 12)"/></svg>Geri</button>
+      <button type="button" class="button b-lime tfnext" id="tfNext">Devam</button>
+      <button type="submit" class="button b-lime tfgo" id="tfGo" hidden><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'ta gönder</button>
+    </div>
     <p class="tfnote">Yazdıkların bu sitede saklanmaz, yalnızca WhatsApp mesajına eklenir.</p>
   </form>
 </dialog>
+<dialog class="rvd" id="rvd" aria-label="Danışan yorumu"><div class="rvd-in"><button type="button" class="tfx rvd-x" id="rvdX" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button><div id="rvdC"></div></div></dialog>
 <a class="wfab wa" id="wfab" data-msg="Merhaba Ahmet Hocam, sitenizden yazıyorum. Bir sorum var." href="/iletisim/" aria-label="WhatsApp'tan yaz"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'tan yaz</a>
 
 <style>
-.tf{width:min(34rem,calc(100% - 2rem));max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:1rem;background:#fff;color:var(--ink);box-shadow:0 2rem 4rem -1rem #0008;overflow:auto;overscroll-behavior:contain}
-.tf::backdrop{background:#0b0d0acc;backdrop-filter:blur(2px)}
-.tf[open]{animation:tfin .28s ease}
-@keyframes tfin{from{opacity:0;transform:translateY(14px)}}
-.tfin{display:grid;gap:.55rem;padding:1.4rem 1.4rem 1.2rem}
-.tfhd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-.tfk{color:#566d2e;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.tf h2{margin-top:.2rem;font:700 clamp(1.7rem,4vw,2.1rem)/1.05 var(--display);letter-spacing:-.02em}
-.tfx{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink);cursor:pointer}
-.tfx:hover{border-color:#566d2e}
-.tfsub{margin-bottom:.35rem;color:var(--muted);font-size:.95rem;line-height:1.5}
-.tfl{display:block;margin-top:.55rem;font-weight:700;font-size:.95rem}
-.tfl small{color:var(--muted);font-weight:400;font-size:.82rem}
+.tf{width:min(37rem,calc(100% - 2rem));max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:1.3rem;background:#fff;color:var(--ink);box-shadow:0 2.4rem 5rem -1.2rem #000a,0 0 0 1px #ffffff1a;overflow:hidden}
+.tf::backdrop{background:radial-gradient(ellipse at 50% 30%,#1f251bcc,#0b0d0ae6);backdrop-filter:blur(4px)}
+.tf[open]{animation:tfin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tfin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.tfw{display:flex;flex-direction:column;max-height:calc(100svh - 2rem)}
+.tfh{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;padding:1.3rem 1.4rem 1.5rem;background:radial-gradient(ellipse at 15% 0,#2b3324 0,var(--night) 70%);color:#f6f7f1}
+.tfav{width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--leaf);box-shadow:0 0 0 4px #d8f37722}
+.tfk{color:var(--leaf);font:700 .74rem/1.2 var(--display);letter-spacing:.13em;text-transform:uppercase}
+.tf h2{margin-top:.3rem;font:700 clamp(1.6rem,4vw,2rem)/1 var(--display);letter-spacing:-.02em}
+.tfx{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border:1px solid #ffffff2b;border-radius:50%;background:#ffffff10;color:#f6f7f1;cursor:pointer;transition:background .2s,transform .2s}
+.tfx:hover{background:#ffffff26;transform:rotate(90deg)}
+.tfprog{position:absolute;left:1.4rem;right:1.4rem;bottom:.7rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+.tfprog i{height:4px;border-radius:4px;background:#ffffff26;overflow:hidden;position:relative}
+.tfprog i::after{content:"";position:absolute;inset:0;background:var(--leaf);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tfprog i.on::after{transform:none}
+.tfbody{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:1.15rem 1.4rem .4rem}
+.tfstep{color:#6a7562;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.tfv{display:none;margin:0;padding:0;border:0;min-width:0}
+.tfv.on{display:block;animation:tfv .4s cubic-bezier(.2,.8,.2,1)}
+.tfv.back{animation-name:tfvb}
+@keyframes tfv{from{opacity:0;transform:translateX(26px)}}@keyframes tfvb{from{opacity:0;transform:translateX(-26px)}}
+.tfq{display:block;margin:.35rem 0 .9rem;padding:0;font:700 clamp(1.35rem,3.2vw,1.6rem)/1.15 var(--display);letter-spacing:-.015em}
 .tff{margin:0;padding:0;border:0;min-width:0}
-.tff .tfl{margin-bottom:.45rem;padding:0}
-.tfi{width:100%;min-height:2.9rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem}
-textarea.tfi{min-height:4.2rem;resize:vertical;line-height:1.45}
+.tfhint{margin:-.5rem 0 .9rem;color:var(--muted);font-size:.9rem}
+.tfos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.tfos-w{grid-template-columns:minmax(0,1fr)}
+.tfo{position:relative;cursor:pointer}
+.tfo input,.tfch input{position:absolute;opacity:0;width:1px;height:1px}
+.tfo-b{display:flex;align-items:center;gap:.7rem;height:100%;min-height:3.6rem;padding:.65rem .75rem;border:1.5px solid var(--line);border-radius:.85rem;background:#fff;transition:border-color .2s,background .2s,box-shadow .2s,transform .15s}
+.tfo:hover .tfo-b{border-color:#9fb27f;box-shadow:0 .5rem 1.2rem -.8rem #16191440}
+.tfo:active .tfo-b{transform:scale(.985)}
+.tfo-i{display:grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:.6rem;background:#eef2e4;color:#3d4f22;transition:background .2s,color .2s}
+.tfo-i .icon{width:1.2rem;height:1.2rem}
+.tfo-t{flex:1;font-weight:700;font-size:.93rem;line-height:1.25}
+.tfo-t small{display:block;margin-top:.15rem;color:var(--muted);font-weight:400;font-size:.8rem}
+.tfo-c{flex:none;width:1.25rem;height:1.25rem;border:1.5px solid #c9d0c0;border-radius:50%;transition:background .2s,border-color .2s,box-shadow .2s}
+.tfo input:checked+.tfo-b{border-color:#1b2117;background:#f6faea;box-shadow:0 0 0 3px #d8f37780}
+.tfo input:checked+.tfo-b .tfo-i{background:var(--night);color:var(--leaf)}
+.tfo input:checked+.tfo-b .tfo-c{border-color:#1b2117;background:var(--night);box-shadow:inset 0 0 0 3px var(--leaf)}
+.tfo input:focus-visible+.tfo-b,.tfch input:focus-visible+span{outline:3px solid #9fbf3a;outline-offset:2px}
+.tfchs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tfch{cursor:pointer}
+.tfch span{display:inline-flex;align-items:center;gap:.4rem;min-height:2.8rem;padding:.4rem 1rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:.93rem;color:#283120;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.tfch span::before{content:"+";font-weight:700;color:#8a9383;transition:transform .2s}
+.tfch:hover span{border-color:#9fb27f}
+.tfch input:checked+span{background:var(--night);border-color:var(--night);color:var(--leaf)}
+.tfch input:checked+span::before{content:"✓";color:var(--leaf)}
+.tfrow{margin-top:1rem}
+.tfl{display:block;margin-bottom:.4rem;font-weight:700;font-size:.93rem}.tfl small{color:var(--muted);font-weight:400}
+.tfi{width:100%;min-height:3rem;padding:.65rem .9rem;border:1.5px solid var(--line);border-radius:.75rem;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea.tfi{min-height:4.4rem;resize:vertical;line-height:1.45}
 .tfi:focus{outline:0;border-color:#566d2e;box-shadow:0 0 0 3px #d8f37788;background:#fff}
-.tfcs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tfc{position:relative;cursor:pointer}
-.tfc input{position:absolute;opacity:0;width:1px;height:1px}
-.tfc span{display:inline-flex;align-items:center;min-height:2.5rem;padding:.35rem .85rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;color:#283120;transition:background .14s,border-color .14s,color .14s}
-.tfc:hover span{border-color:#566d2e}
-.tfc input:checked+span{background:var(--night);border-color:var(--night);color:var(--leaf)}
-.tfc input:focus-visible+span{outline:3px solid #9fbf3a;outline-offset:2px}
-.tfgo{margin-top:.9rem;width:100%;min-height:3.3rem}
-.tfnote{color:var(--muted);font-size:.8rem;text-align:center}
-@media(max-width:570px){.tf{width:100%;max-width:none;max-height:92svh;margin:auto 0 0;border-radius:1rem 1rem 0 0}.tf[open]{animation:tfup .3s ease}.tfin{padding:1.15rem 1.05rem calc(1rem + env(safe-area-inset-bottom))}}
-@keyframes tfup{from{transform:translateY(40%);opacity:.4}}
+.tfsum{margin-top:.9rem;color:#4b5545;font-size:.85rem;line-height:1.45}
+.tfsum b{color:var(--ink)}
+.tfnav{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem .3rem;border-top:1px solid #edf0e7;background:#fff}
+.tfback{display:inline-flex;align-items:center;gap:.25rem;min-height:3.1rem;padding:.4rem .7rem;border:0;border-radius:.6rem;background:none;color:#4b5545;font-weight:700;cursor:pointer}
+.tfback:hover{background:#f1f3ec}.tfback .icon{width:1.1rem;height:1.1rem}
+.tfnav [hidden]{display:none!important}
+.tfnext,.tfgo{flex:1;min-height:3.3rem}
+.tfnext:disabled{opacity:.45;cursor:not-allowed}
+.tfgo .icon{width:1.15rem;height:1.15rem}
+.tfnote{padding:.45rem 1.4rem 1rem;color:#7a8571;font-size:.76rem;text-align:center;background:#fff}
+@media(max-width:570px){
+ .tf{width:100%;max-width:none;max-height:94svh;margin:auto 0 0;border-radius:1.3rem 1.3rem 0 0}
+ .tf[open]{animation:tfup .38s cubic-bezier(.2,.8,.2,1)}
+ .tfw{max-height:94svh}
+ .tfh{padding:1.05rem 1.05rem 1.35rem;gap:.75rem}.tfav{width:3rem;height:3rem}
+ .tfprog{left:1.05rem;right:1.05rem}
+ .tfbody{padding:1rem 1.05rem .3rem}
+ .tfos{grid-template-columns:minmax(0,1fr);gap:.45rem}.tfo-b{min-height:3.25rem}
+ .tfnav{padding:.75rem 1.05rem .2rem}.tfnote{padding:.35rem 1.05rem calc(.8rem + env(safe-area-inset-bottom))}
+}
+@keyframes tfup{from{transform:translateY(60%);opacity:.5}}
 .wfab{display:none}
 @media(max-width:760px){
  .wfab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.15rem;border-radius:999px;background:var(--leaf);color:#1b2117;font:700 .95rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 .6rem 1.6rem -.3rem #0007,0 0 0 1px #00000014;opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .25s,transform .25s}
@@ -717,14 +829,14 @@ textarea.tfi{min-height:4.2rem;resize:vertical;line-height:1.45}
 
 <style>
 footer{border-top:1px solid var(--line);color:#5d6658;background:var(--paper)}
-body.home footer{border-color:#33392f;background:var(--night);color:#adb5a5}
+
 .foot{min-height:4.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.6rem}
 .foot>span,.foot>a{display:flex;align-items:center;gap:.35rem;font-size:.8rem}
 .foot .icon{width:.93rem;height:.93rem}
 .foot .cred{flex-basis:100%;justify-content:center;font-size:.72rem;opacity:.7;padding-bottom:.3rem}
 body:not(.home) .foot .cred{display:none}
 </style>
-<footer><div class="wrap foot"><span>© 2026 Ahmet Zeki Alp</span><a href="https://www.instagram.com/ahmetzalp/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>@ahmetzalp</a><a href="/iletisim/"><svg class="icon"><use href="#i-pin"/></svg>MACFit Antalya Erasta</a><a class="cred" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">3D anatomi: BodyParts3D © DBCLS, CC BY 4.0</a></div></footer>
+<footer><div class="wrap foot"><span>© 2026 Ahmet Zeki Alp</span><a href="https://www.instagram.com/ahmetzalp/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>@ahmetzalp</a><a href="https://www.youtube.com/channel/UCwpUM3iDrATh2IYAics5EMw" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>YouTube</a><a href="/iletisim/"><svg class="icon"><use href="#i-pin"/></svg>MACFit Antalya Erasta</a><a class="cred" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">3D anatomi: BodyParts3D © DBCLS, CC BY 4.0</a></div></footer>
 
 <script>
 {
@@ -736,24 +848,60 @@ const P2={'ana-sayfa':'/',paketler:'/paketler/','ben-kimim':'/ben-kimim/',iletis
 const fmt=(n,d=0)=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const wa=m=>'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
 const setWa=a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'};
-$$('.wa').forEach(setWa);
+/* "ücretsiz tanışma" düğmeleri WhatsApp'a değil forma gider: bu bağlantılara wa.me adresi hiç verilmez */
+const TFTRIG=/ücretsiz tanışma|tanışma görüşmesi planlamak/i,TFOK=!!(document.getElementById('tfDlg')&&typeof HTMLDialogElement==='function'&&HTMLDialogElement.prototype.showModal);
+$$('.wa').forEach(a=>{if(TFOK&&TFTRIG.test(a.dataset.msg||'')){a.classList.add('tft');a.removeAttribute('target');a.setAttribute('aria-haspopup','dialog');return}setWa(a)});
 
-/* ücretsiz tanışma formu: "ücretsiz tanışma" düğmeleri formu açar, form WhatsApp mesajını hazırlar */
-{const d=$('#tfDlg'),f=$('#tfForm');let intro='Merhaba Ahmet Hocam, ücretsiz tanışma görüşmesi almak istiyorum.';
- if(d&&typeof d.showModal==='function'){
-  const TRIG=/ücretsiz tanışma|tanışma görüşmesi planlamak/i;
-  document.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a||!TRIG.test(a.dataset.msg||''))return;e.preventDefault();intro=a.dataset.msg;
-    if(document.documentElement.classList.contains('mopen'))$('#mpX').click();d.showModal();setTimeout(()=>$('#tfAd').focus({preventScroll:true}),40)});
+/* ücretsiz tanışma formu: 3 adım, sonunda WhatsApp mesajı hazırlanır */
+{const d=$('#tfDlg'),f=$('#tfForm');let intro='Merhaba Ahmet Hocam, ücretsiz tanışma görüşmesi almak istiyorum.',st=1;
+ if(d&&TFOK){
+  const V=[...f.querySelectorAll('.tfv')],P=[...f.querySelectorAll('.tfprog i')],nx=$('#tfNext'),bk=$('#tfBack'),go=$('#tfGo');
+  const g=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+  const sum=()=>{const a=[];if(g('hedef').length)a.push('<b>Hedef:</b> '+g('hedef')[0]);a.push('<b>Bölge:</b> '+(g('bolge').join(', ')||'yok'));$('#tfSum').innerHTML=a.join(' · ')};
+  const sync=()=>{nx.disabled=st===1&&!g('hedef').length;nx.textContent=st===2&&!g('bolge').length?'Geç':'Devam'};
+  const to=(n,back)=>{st=n;V.forEach(v=>{const on=+v.dataset.s===n;v.classList.toggle('on',on);v.classList.toggle('back',on&&!!back)});P.forEach((p,i)=>p.classList.toggle('on',i<n));
+    $('#tfStep').textContent=`Adım ${n} / 3`;bk.hidden=n===1;nx.hidden=n===3;go.hidden=n!==3;if(n===3)sum();sync();f.querySelector('.tfbody').scrollTop=0;
+    const first=V[n-1].querySelector('input');if(first&&!matchMedia('(hover:none)').matches)setTimeout(()=>first.focus({preventScroll:true}),60)};
+  const open=m=>{intro=m||intro;f.reset();to(1);if(document.documentElement.classList.contains('mopen'))$('#mpX').click();d.showModal()};
+  document.addEventListener('click',e=>{const a=e.target.closest('a.tft');if(!a)return;e.preventDefault();e.stopPropagation();open(a.dataset.msg)},true);
   $('#tfX').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
-  f.querySelectorAll('input[name="bolge"]').forEach(c=>c.addEventListener('change',()=>{if(!c.checked)return;
-    if(c.value==='Yok')f.querySelectorAll('input[name="bolge"]').forEach(o=>{if(o!==c)o.checked=false});else f.querySelector('input[name="bolge"][value="Yok"]').checked=false}));
-  f.addEventListener('submit',e=>{e.preventDefault();const g=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
-    const ad=f.ad.value.trim(),not=f.not.value.trim(),L=[intro];
+  f.addEventListener('change',e=>{sync();if(e.target.name==='hedef')setTimeout(()=>{if(st===1)to(2)},320)});
+  nx.addEventListener('click',()=>{if(!nx.disabled)to(st+1)});
+  bk.addEventListener('click',()=>to(st-1,true));
+  f.addEventListener('submit',e=>{e.preventDefault();const ad=f.ad.value.trim(),not=f.not.value.trim(),L=[intro];
     if(ad)L.push('Adım: '+ad);if(g('hedef').length)L.push('Hedefim: '+g('hedef')[0]);
     if(g('bolge').length)L.push('Ağrı / rahatsızlık: '+g('bolge').join(', '));
     if(g('sekil').length)L.push('Tercihim: '+g('sekil')[0]);if(not)L.push('Not: '+not);
     window.open(wa(L.join('\n')),'_blank','noopener');d.close()});
+ }}
+/* ana sayfa yorum karuseli: önce online, sonra yüz yüze; kendiliğinden kayar, sonunda başa döner */
+{const T=$('#rvwT');if(T){
+  const R=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[...T.children],N=O.length,tabs=$$('.rvw-tabs button'),bar=$('#rvwBar');
+  O.slice(0,3).forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.classList.add('clone');k.querySelectorAll('button').forEach(b=>b.tabIndex=-1);T.appendChild(k)});
+  const mark=()=>T.querySelectorAll('.rvc').forEach(c=>{const q=c.querySelector('.rvc-q'),b=c.querySelector('.rvc-more');if(q.clientHeight)b.hidden=q.scrollHeight<=q.clientHeight+2});
+  const W=()=>O[1].offsetLeft-O[0].offsetLeft,loopW=()=>O[N-1].offsetLeft+W()-O[0].offsetLeft;
+  const idx=()=>{const w=W();return w>0?Math.round(T.scrollLeft/w)%N:0};
+  const jump=x=>{T.style.scrollBehavior='auto';T.scrollLeft=x;T.offsetLeft;T.style.scrollBehavior=''};
+  const fix=()=>{const L=loopW();if(L>0&&T.scrollLeft>=L-2)jump(T.scrollLeft-L)};
+  const ui=()=>{const i=idx(),g=(O[i]||O[0]).dataset.g;tabs.forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(bar)bar.style.width=((i+1)/N*100)+'%'};
+  let st;T.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{fix();ui()},120)},{passive:true});
+  const step=dir=>{if(!W())return;if(dir<0&&T.scrollLeft<4)jump(loopW());T.scrollBy({left:dir*W()})};
+  $$('.rvw-nav').forEach(b=>b.addEventListener('click',()=>{step(+b.dataset.d);hold()}));
+  tabs.forEach(b=>b.addEventListener('click',()=>{const c=O.find(x=>x.dataset.g===b.dataset.g);T.scrollTo({left:c.offsetLeft-O[0].offsetLeft});hold()}));
+  /* otomatik kaydırma: görünürken, dokunulmadıkça */
+  let vis=false,paused=0,hov=false;const hold=()=>{paused=Date.now()+7000};
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){mark();ui()}},{threshold:.35}).observe(T);else vis=true;
+  T.addEventListener('pointerdown',hold,{passive:true});T.addEventListener('touchstart',hold,{passive:true});T.addEventListener('wheel',hold,{passive:true});
+  T.addEventListener('mouseenter',()=>hov=true);T.addEventListener('mouseleave',()=>hov=false);T.addEventListener('focusin',hold);
+  if(!R)setInterval(()=>{if(vis&&!hov&&Date.now()>paused&&!document.hidden&&!document.querySelector('dialog[open]'))step(1)},4200);
+  /* uzun yorumlarda "Devamını oku" */
+  const rd=$('#rvd');
+  mark();addEventListener('resize',()=>{mark();ui()});document.fonts&&document.fonts.ready.then(mark);
+  T.addEventListener('click',e=>{const b=e.target.closest('.rvc-more');if(!b||!rd)return;const a=b.closest('.rvc').cloneNode(true);a.querySelector('.rvc-more').remove();a.removeAttribute('aria-hidden');a.classList.remove('clone');
+    $('#rvdC').replaceChildren(a);rd.showModal();hold()});
+  if(rd){$('#rvdX').addEventListener('click',()=>rd.close());rd.addEventListener('click',e=>{if(e.target===rd)rd.close()})}
+  ui();
  }}
 /* telefonda sabit WhatsApp düğmesi: ilk ekran geçilince belirir */
 {const fb=$('#wfab');if(fb){const t=()=>fb.classList.toggle('show',scrollY>(PAGE==='ana-sayfa'||!PAGE&&document.body.classList.contains('home')?520:260));addEventListener('scroll',t,{passive:true});t()}}
