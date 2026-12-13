@@ -7,8 +7,9 @@
 <meta name="description" content="Kaldırdığın ağırlığı ve tekrar sayısını gir; tek tekrar maksimumunu ve antrenman yüzdelerini gör.">
 <link rel="canonical" href="https://ahmetzekialp.com/araclar/1rm/">
 <meta name="theme-color" content="#151714">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
@@ -425,6 +426,25 @@ html.mopen{overflow:hidden}
 
 @media(max-width:570px){.grp span{display:none}}
 @media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+/* paket kartları: biraz daha küçük ölçü (bilgisayarda hafif, telefonda belirgin) */
+.plan .h2{font-size:clamp(1.65rem,2.5vw,2.3rem)}
+.opt .p{font-size:clamp(1.6rem,2.1vw,1.95rem)}
+.prime h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+.prime .lead{font-size:1.05rem}
+@media(max-width:760px){
+ .plan{padding:1.25rem 1.15rem;gap:1.25rem}
+ .phd{gap:.6rem;margin-bottom:.9rem}.phd .pic{width:2.25rem;height:2.25rem;border-radius:.55rem}.phd .pic .icon{width:1.05rem;height:1.05rem}.ptag{font-size:.8rem}
+ .plan .h2{font-size:1.6rem;line-height:1.08}
+ .inc{gap:.3rem;margin-top:.85rem}.inc li{font-size:.92rem;line-height:1.45;padding-left:1.25rem}.inc li::before{top:.42rem;width:.46rem;height:.25rem}
+ .opts{gap:.6rem}.opt{padding:.85rem .9rem}.opt .t{font-size:.95rem}.opt .s,.opt .m{font-size:.8rem}.opt .badge{font-size:.7rem}
+ .opt .p{font-size:1.55rem;margin-top:.3rem}.opt .button{margin-top:.7rem;min-height:2.6rem;font-size:.9rem}
+ .grp{margin:1.9rem 0 .8rem}.grp b{font-size:1.3rem}.grp .gi{width:2rem;height:2rem}
+ .prime{border-radius:.85rem}.pbody{padding:1.35rem 1.2rem}
+ .prime h2{font-size:1.85rem;line-height:1.02}.ploc{font-size:.95rem;margin-top:.45rem}
+ .prime .lead{margin-top:.9rem;font-size:.98rem;line-height:1.5}
+ .pside{padding:1.35rem 1.2rem;gap:.7rem}.pside .pin{width:1.6rem;height:1.6rem}.pside .pk{font-size:.72rem}
+ .pside address{font-size:.92rem;line-height:1.5}.pside .tlink{font-size:.86rem}.pside .note{font-size:.92rem}.pside .button{min-height:2.85rem;font-size:.92rem}
+}
 </style>
 
 
@@ -715,7 +735,7 @@ html.mopen{overflow:hidden}
   </form>
 </dialog>
 <dialog class="rvd" id="rvd" aria-label="Danışan yorumu"><div class="rvd-in"><button type="button" class="tfx rvd-x" id="rvdX" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button><div id="rvdC"></div></div></dialog>
-<a class="wfab wa" id="wfab" data-msg="Merhaba Ahmet Hocam, sitenizden yazıyorum. Bir sorum var." href="/iletisim/" aria-label="WhatsApp'tan yaz"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp'tan yaz</a>
+<a class="wfab wa" id="wfab" data-msg="Merhaba Ahmet Hocam, sitenizden yazıyorum. Bir sorum var." href="/iletisim/" aria-label="WhatsApp'tan yaz"><svg class="icon"><use href="#i-msg"/></svg>WhatsApp</a>
 
 <style>
 .tf{width:min(37rem,calc(100% - 2rem));max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:1.3rem;background:#fff;color:var(--ink);box-shadow:0 2.4rem 5rem -1.2rem #000a,0 0 0 1px #ffffff1a;overflow:hidden}
@@ -793,7 +813,7 @@ textarea.tfi{min-height:4.4rem;resize:vertical;line-height:1.45}
 @keyframes tfup{from{transform:translateY(60%);opacity:.5}}
 .wfab{display:none}
 @media(max-width:760px){
- .wfab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.15rem;border-radius:999px;background:var(--leaf);color:#1b2117;font:700 .95rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 .6rem 1.6rem -.3rem #0007,0 0 0 1px #00000014;opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .25s,transform .25s}
+ .wfab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:.45rem;min-height:2.85rem;padding:.5rem .95rem;border-radius:999px;background:var(--leaf);color:#1b2117;font:700 .85rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 .6rem 1.6rem -.3rem #0007,0 0 0 1px #00000014;opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .25s,transform .25s}
  .wfab .icon{width:1.15rem;height:1.15rem}
  .wfab.show{opacity:1;transform:none;pointer-events:auto}
  html.mopen .wfab{opacity:0;pointer-events:none}
