@@ -361,7 +361,7 @@ html.mopen{overflow:hidden}
 .opt{display:flex;flex-direction:column;gap:.15rem;padding:1.1rem;border-radius:.6rem;background:var(--tile);border:1px solid var(--pl);transition:border-color .16s,transform .16s}
 .opt:hover{border-color:var(--leaf);transform:translateY(-2px)}
 .opt.best{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
-.opt .t{font-weight:700}.opt .t .wk{white-space:nowrap}.opt .s{font-size:.85rem;color:var(--pm)}
+.opt .t{font-weight:700}.opt .t .wk{white-space:nowrap;font-weight:400;margin-left:.1rem}.opt .s{font-size:.85rem;color:var(--pm)}
 .opt .p{font:700 clamp(1.9rem,2.6vw,2.3rem)/1.15 var(--display);letter-spacing:-.025em;margin-top:.45rem;white-space:nowrap}
 .opt .m{font-size:.85rem;color:var(--pm)}
 .opt .badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;background:var(--leaf);color:var(--ink);margin-bottom:.2rem}
@@ -458,8 +458,8 @@ html.mopen{overflow:hidden}
         <h2 class="h2">Birebir Canlı Online Antrenman</h2>
         <ul class="inc"><li>45–60 dakikalık birebir canlı online antrenmanlar</li><li>Kişiye özel antrenman programı</li><li>Postür ve hareket kapasitesi testleri</li><li>Ölçüm ve gelişim takibi</li><li>WhatsApp desteği ve takibi</li><li>Düzenli program güncellemeleri</li></ul>
         </div><div class="pr"><div class="opts">
-          <div class="opt"><span class="t">8 ders <span class="wk">· Haftada 2 gün</span></span><span class="p">8.000 TL</span><span class="m">Ders başı 1.000 TL</span><a class="button b-lime wa" data-msg="Merhaba Ahmet Hocam, 8 derslik birebir canlı online antrenman paketine (haftada 2 gün, 8.000 TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?" href="/iletisim/">Bu paketle başla</a></div>
-          <div class="opt best"><span class="badge">Ders başı en avantajlı</span><span class="t">12 ders <span class="wk">· Haftada 3 gün</span></span><span class="p">11.000 TL</span><span class="m">Ders başı yaklaşık 917 TL</span><a class="button b-lime wa" data-msg="Merhaba Ahmet Hocam, 12 derslik birebir canlı online antrenman paketine (haftada 3 gün, 11.000 TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?" href="/iletisim/">Bu paketle başla</a></div>
+          <div class="opt"><span class="t">8 ders <span class="s wk">· Haftada 2 gün</span></span><span class="p">8.000 TL</span><span class="m">Ders başı 1.000 TL</span><a class="button b-lime wa" data-msg="Merhaba Ahmet Hocam, 8 derslik birebir canlı online antrenman paketine (haftada 2 gün, 8.000 TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?" href="/iletisim/">Bu paketle başla</a></div>
+          <div class="opt best"><span class="badge">Ders başı en avantajlı</span><span class="t">12 ders <span class="s wk">· Haftada 3 gün</span></span><span class="p">11.000 TL</span><span class="m">Ders başı yaklaşık 917 TL</span><a class="button b-lime wa" data-msg="Merhaba Ahmet Hocam, 12 derslik birebir canlı online antrenman paketine (haftada 3 gün, 11.000 TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?" href="/iletisim/">Bu paketle başla</a></div>
         </div></div>
       </article>
 
@@ -887,9 +887,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
 .chips a.cur{background:var(--night);color:var(--leaf);border-color:var(--night)}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:start;gap:clamp(2rem,6vw,5rem)}
 .calc h1{max-width:12ch}
-.method{margin-top:2rem;padding-top:1.15rem;border-top:1px solid var(--line);max-width:34rem}
-.method h2{font-size:1.25rem;letter-spacing:-.02em}
-.method p{margin-top:.4rem;color:var(--muted)}
 .cp{padding:clamp(1.25rem,3vw,2.3rem);border:1px solid var(--line);border-radius:.8rem;background:#fff}
 .cpi{display:inline-grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:.65rem;background:#e9eddf;color:#283120;margin-bottom:1.2rem}
 .cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
@@ -924,8 +921,34 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
 .rst{margin-top:1rem;background:none;border:0;padding:0;color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:.25rem}
 .tcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.4rem;padding:1.3rem 1.4rem;border-radius:.7rem;background:#20261e;color:#f4f6ed}
 .tcta span{color:#c6cfbd}.tcta b{color:#fff}
-@media(max-width:760px){.chips{flex-wrap:nowrap}.calc{grid-template-columns:minmax(0,1fr);gap:1.4rem}.calc h1{max-width:none}.method{margin-top:.9rem}}
-@media(max-width:400px){.cf{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) max-content}.hb .t{grid-column:1/-1;order:3}}
+@media(max-width:760px){.chips{flex-wrap:nowrap}.calc{grid-template-columns:minmax(0,1fr);gap:1.4rem}.calc h1{max-width:none}}
+@media(max-width:340px){.cf{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) max-content}.hb .t{grid-column:1/-1;order:3}}
+/* araçlar: daha küçük başlık ve derli toplu form */
+.calc h1{font-size:clamp(2.2rem,3.4vw,3.1rem);line-height:1.02;margin:.4rem 0 .7rem}
+@media(max-width:760px){
+ .chips{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;gap:.4rem;margin:-.9rem calc((100% - 100vw)/2) 1.4rem 0;padding:0 calc((100vw - 100%)/2) .45rem 0;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .chips::-webkit-scrollbar{display:none}
+ .chips a{min-height:2.3rem;padding:.3rem .62rem;gap:.38rem;font-size:.82rem;scroll-snap-align:start}
+ .chips a .icon{width:.92rem;height:.92rem}
+ .calc{gap:1.1rem}
+ .calc h1{font-size:2rem;margin:.3rem 0 .5rem}
+ .calc .stand{font-size:.97rem;line-height:1.5}
+ .cp{padding:1rem 1rem 1.1rem;border-radius:.7rem}
+ .cpi{width:2.15rem;height:2.15rem;border-radius:.5rem;margin-bottom:.75rem}.cpi .icon{width:1.1rem;height:1.1rem}
+ .cf{gap:.7rem .65rem}
+ .fd{gap:.22rem}
+ .fd label,.fd .fl{font-size:.84rem}
+ .fd input,.fd select{min-height:2.45rem;padding:.4rem .6rem}
+ .fd .u{padding:0 .6rem;font-size:.8rem}
+ .seg{padding:.2rem;gap:.2rem}
+ .seg button{min-height:2.05rem;font-size:.86rem}
+ .res{margin-top:1rem;padding:.85rem 1rem}
+ .res .k{font-size:.88rem}
+ .res .v{font-size:2.1rem;margin:.15rem 0}
+ .rt{font-size:.86rem}.rt td{padding:.35rem 0}
+ .res .note{font-size:.8rem;margin-top:.6rem}
+ .rst{margin-top:.8rem;font-size:.82rem}
+}
 </style>
 
 
@@ -1366,7 +1389,7 @@ if($('#tF')){$('#tF').addEventListener('input',upd);$('#tF').addEventListener('c
 $('#tF').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;V[b.dataset.f]=b.dataset.v;save();renderForm(cur);compute()});
 $('#tF').addEventListener('submit',e=>e.preventDefault());
 $('#rst').addEventListener('click',()=>{cur.fields.forEach(f=>delete V[f.id]);save();renderForm(cur);compute()})}
-const openTool=id=>{cur=TOOLS.find(t=>t.id===id);$('#tT').textContent=cur.name;$('#tD').textContent=cur.desc;$('#tM').textContent=cur.m;$('#tI').innerHTML=ic(cur.ic);
+const openTool=id=>{cur=TOOLS.find(t=>t.id===id);$('#tT').textContent=cur.name;$('#tD').textContent=cur.desc;$('#tI').innerHTML=ic(cur.ic);
   $$('[data-t]').forEach(a=>a.classList.toggle('cur',a.dataset.t===id));lastV='';renderForm(cur);compute();
   const c=$('#chips a.cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'})};
 
