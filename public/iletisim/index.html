@@ -118,8 +118,8 @@ img{display:block;max-width:100%}
 @media(max-width:1360px){.mast-in{gap:1.2rem}.tnav{gap:1.4rem}}
 @media(max-width:1240px){.mast-in{display:flex;justify-content:space-between}.tnav,.hbtn{display:none}.mbtn{display:inline-grid;place-items:center;width:2.9rem;height:2.9rem;margin-right:-.55rem;color:#f4f6ef;background:transparent;border:0;border-radius:.5rem}.mbtn .icon{width:1.7rem;height:1.7rem}}
 /* telefon menüsü */
-.mscrim{position:fixed;inset:0;z-index:40;background:#0a0c09a6;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.mpanel{position:fixed;top:0;right:0;bottom:0;z-index:41;display:flex;flex-direction:column;width:min(85vw,24rem);padding:0 1.4rem calc(1.3rem + env(safe-area-inset-bottom));background:var(--night);color:#f4f6ef;border-left:1px solid #2c312a;box-shadow:-1.5rem 0 3rem #0007;transform:translateX(100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}
+.mscrim{position:fixed;inset:0;z-index:40;background:#0a0c0980;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mpanel{position:fixed;top:0;right:0;bottom:0;z-index:41;display:flex;flex-direction:column;width:min(85vw,24rem);padding:0 1.4rem calc(1.3rem + env(safe-area-inset-bottom));padding-left:2.1rem;background:linear-gradient(90deg,#15171400 0,#1517144d .45rem,#151714a6 1rem,#151714e0 1.6rem,#151714fa 2.3rem,#151714 3rem);color:#f4f6ef;transform:translateX(100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}
 .mopen .mscrim{opacity:1;visibility:visible}
 .mopen .mpanel{transform:none;visibility:visible}
 html.mopen{overflow:hidden}
@@ -361,11 +361,11 @@ html.mopen{overflow:hidden}
 .opt{display:flex;flex-direction:column;gap:.15rem;padding:1.1rem;border-radius:.6rem;background:var(--tile);border:1px solid var(--pl);transition:border-color .16s,transform .16s}
 .opt:hover{border-color:var(--leaf);transform:translateY(-2px)}
 .opt.best{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
-.opt .t{font-weight:700}.opt .t .wk{white-space:nowrap;font-weight:400;margin-left:.1rem}.opt .s{font-size:.85rem;color:var(--pm)}
+.opt .t{font-weight:700}.opt .t .wk{white-space:nowrap;font-weight:400;margin-left:.1rem}.opt .t .wk::before{content:"· "}.opt .s{font-size:.85rem;color:var(--pm)}
 .opt .p{font:700 clamp(1.9rem,2.6vw,2.3rem)/1.15 var(--display);letter-spacing:-.025em;margin-top:.45rem;white-space:nowrap}
 .opt .m{font-size:.85rem;color:var(--pm)}
-.opt .badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;background:var(--leaf);color:var(--ink);margin-bottom:.2rem}
-.opt .button{margin-top:.9rem;width:100%;min-height:2.75rem;font-size:.95rem}
+.opt{position:relative}.opt .badge{position:absolute;top:0;left:.9rem;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;padding:.14rem .55rem;border-radius:999px;background:var(--leaf);color:var(--ink)}
+.opt .m{margin-bottom:.9rem}.opt .button{margin-top:auto;width:100%;min-height:2.75rem;font-size:.95rem}
 /* yüz yüze: premium */
 .prime{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);background:#fff;border:1px solid #161914;border-radius:1rem;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px #c9d0c0,0 1.6rem 3.2rem -1.2rem #16191440}
 .pbody{padding:clamp(1.6rem,3.6vw,3rem)}
@@ -425,7 +425,7 @@ html.mopen{overflow:hidden}
 @media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr);align-items:stretch}}
 
 @media(max-width:570px){.grp span{display:none}}
-@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+
 /* paket kartları: biraz daha küçük ölçü (bilgisayarda hafif, telefonda belirgin) */
 .plan .h2{font-size:clamp(1.65rem,2.5vw,2.3rem)}
 .opt .p{font-size:clamp(1.6rem,2.1vw,1.95rem)}
@@ -437,13 +437,24 @@ html.mopen{overflow:hidden}
  .plan .h2{font-size:1.6rem;line-height:1.08}
  .inc{gap:.3rem;margin-top:.85rem}.inc li{font-size:.92rem;line-height:1.45;padding-left:1.25rem}.inc li::before{top:.42rem;width:.46rem;height:.25rem}
  .opts{gap:.6rem}.opt{padding:.85rem .9rem}.opt .t{font-size:.95rem}.opt .s,.opt .m{font-size:.8rem}.opt .badge{font-size:.7rem}
- .opt .p{font-size:1.55rem;margin-top:.3rem}.opt .button{margin-top:.7rem;min-height:2.6rem;font-size:.9rem}
+ .opt .p{font-size:1.55rem;margin-top:.3rem}.opt .button{min-height:2.6rem;font-size:.9rem}.opt .m{margin-bottom:.7rem}
  .grp{margin:1.9rem 0 .8rem}.grp b{font-size:1.3rem}.grp .gi{width:2rem;height:2rem}
  .prime{border-radius:.85rem}.pbody{padding:1.35rem 1.2rem}
  .prime h2{font-size:1.85rem;line-height:1.02}.ploc{font-size:.95rem;margin-top:.45rem}
  .prime .lead{margin-top:.9rem;font-size:.98rem;line-height:1.5}
  .pside{padding:1.35rem 1.2rem;gap:.7rem}.pside .pin{width:1.6rem;height:1.6rem}.pside .pk{font-size:.72rem}
  .pside address{font-size:.92rem;line-height:1.5}.pside .tlink{font-size:.86rem}.pside .note{font-size:.92rem}.pside .button{min-height:2.85rem;font-size:.92rem}
+}
+@media(max-width:570px){
+ .plan{padding:1.15rem .95rem;gap:1.1rem}
+ .opts{gap:.5rem}
+ .opt{padding:.95rem .7rem .7rem;border-radius:.55rem}
+ .opt .t{font-size:.92rem;line-height:1.3}
+ .opt .t .wk{display:block;margin:.05rem 0 0;font-size:.76rem}.opt .t .wk::before{content:none}
+ .opt .p{font-size:1.38rem;margin-top:.35rem}
+ .opt .m{font-size:.74rem;margin-bottom:.6rem}
+ .opt .badge{left:50%;transform:translate(-50%,-50%);font-size:.66rem;padding:.12rem .5rem}
+ .opt .button{min-height:2.4rem;padding:.4rem .3rem;font-size:.8rem}
 }
 </style>
 
@@ -953,7 +964,7 @@ setTimeout(()=>{if(!document.documentElement.classList.contains('b3ok'))document
 /* takip paketi */
 const FOL=[{w:8,p:5000},{w:12,p:6600,best:1}];
 if($('#follow'))$('#follow').innerHTML=FOL.map(f=>{const msg=`Merhaba Ahmet Hocam, ${f.w} haftalık kişiye özel online antrenman ve takip paketine (${fmt(f.p)} TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?`;
- return `<div class="opt${f.best?' best':''}">${f.best?'<span class="badge">Hafta başı en avantajlı</span>':''}<span class="t">${f.w} hafta</span><span class="s">Program ve takip</span><span class="p">${fmt(f.p)} TL</span><span class="m">Haftalık ${fmt(f.p/f.w)} TL</span><a class="button b-lime" target="_blank" rel="noopener" href="${wa(msg)}">Bu paketle başla</a></div>`}).join('');
+ return `<div class="opt${f.best?' best':''}">${f.best?'<span class="badge">En avantajlı</span>':''}<span class="t">${f.w} hafta</span><span class="p">${fmt(f.p)} TL</span><span class="m">Haftalık ${fmt(f.p/f.w)} TL</span><a class="button b-lime" target="_blank" rel="noopener" href="${wa(msg)}">Bu paketle başla</a></div>`}).join('');
 
 /* kopyala */
 $$('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopyalandı';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1600)}catch(e){b.textContent='Kopyalanamadı'}}));
