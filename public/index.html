@@ -408,7 +408,7 @@ html.mopen{overflow:hidden}
 .opt{display:flex;flex-direction:column;gap:.15rem;padding:1.1rem;border-radius:.6rem;background:var(--tile);border:1px solid var(--pl);transition:border-color .16s,transform .16s}
 .opt:hover{border-color:var(--leaf);transform:translateY(-2px)}
 .opt.best{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
-.opt .t{font-weight:700}.opt .s{font-size:.85rem;color:var(--pm)}
+.opt .t{font-weight:700}.opt .t .wk{white-space:nowrap}.opt .s{font-size:.85rem;color:var(--pm)}
 .opt .p{font:700 clamp(1.9rem,2.6vw,2.3rem)/1.15 var(--display);letter-spacing:-.025em;margin-top:.45rem;white-space:nowrap}
 .opt .m{font-size:.85rem;color:var(--pm)}
 .opt .badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;background:var(--leaf);color:var(--ink);margin-bottom:.2rem}
@@ -951,9 +951,9 @@ if($('#seats')){const cap=CONFIG.capacity,full=Math.min(CONFIG.filled,cap),left=
 setTimeout(()=>{if(!document.documentElement.classList.contains('b3ok'))document.documentElement.classList.add('b3late')},15000);
 
 /* takip paketi */
-const FOL=[{w:8,p:4000},{w:12,p:5500}];
+const FOL=[{w:8,p:5000},{w:12,p:6600,best:1}];
 if($('#follow'))$('#follow').innerHTML=FOL.map(f=>{const msg=`Merhaba Ahmet Hocam, ${f.w} haftalık kişiye özel online antrenman ve takip paketine (${fmt(f.p)} TL) başvurmak istiyorum. Tanışma görüşmesi için uygun saatlerinizi paylaşabilir misiniz?`;
- return `<div class="opt"><span class="t">${f.w} hafta</span><span class="s">Program ve takip</span><span class="p">${fmt(f.p)} TL</span><a class="button b-lime" target="_blank" rel="noopener" href="${wa(msg)}">Bu paketle başla</a></div>`}).join('');
+ return `<div class="opt${f.best?' best':''}">${f.best?'<span class="badge">Hafta başı en avantajlı</span>':''}<span class="t">${f.w} hafta</span><span class="s">Program ve takip</span><span class="p">${fmt(f.p)} TL</span><span class="m">Haftalık ${fmt(f.p/f.w)} TL</span><a class="button b-lime" target="_blank" rel="noopener" href="${wa(msg)}">Bu paketle başla</a></div>`}).join('');
 
 /* kopyala */
 $$('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopyalandı';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1600)}catch(e){b.textContent='Kopyalanamadı'}}));
