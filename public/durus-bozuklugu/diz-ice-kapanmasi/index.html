@@ -91,7 +91,7 @@ img{display:block;max-width:100%}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
-  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-flex" viewBox="0 0 24 24"><path d="M4 19C5.5 10.5 10 6 19.5 5.5"/><path d="m16 2.5 3.5 3-3 3.5"/><circle cx="5" cy="19" r="1.4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/><path d="M12 8.5v3.8l2.6 1.6"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
   <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.6c3.2 3.4 3.2 9.4 0 12.8M18.3 5.6c-3.2 3.4-3.2 9.4 0 12.8"/></symbol>
   <symbol id="i-stack" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2.5"/><path d="M4 7v11.5A2.5 2.5 0 0 0 6.5 21H16"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></symbol>
 </svg>
@@ -691,6 +691,13 @@ html.mopen{overflow:hidden}
 .hlow .htags a{border-color:var(--line);background:#fff;color:#283120}
 .hlow .htags a:hover{border-color:#566d2e;color:var(--ink)}
 @media(max-width:570px){.hlow{--fade:15rem;padding-top:2.6rem}.hero .hin{padding-bottom:1rem}}
+.alan{margin:2rem 0 0}
+.alan h2{margin:0 0 .8rem;color:#6a7562;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:0;padding:0;list-style:none}
+.agrid li{display:flex;align-items:center;gap:.75rem;min-height:3.6rem;padding:.6rem .85rem;background:#fff;border:1px solid var(--line);border-radius:.55rem;color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.25}
+.agrid .ai{display:grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:.45rem;background:#eef2e4;border:1px solid #dfe5d4;color:#283120}
+.agrid .ai .icon{width:1.25rem;height:1.25rem}
+@media(max-width:570px){.alan{margin-top:1.6rem}.agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.agrid li{flex-direction:column;align-items:flex-start;gap:.45rem;min-height:0;padding:.65rem .7rem;font-size:.86rem}.agrid .ai{width:2rem;height:2rem}.agrid .ai .icon{width:1.1rem;height:1.1rem}}
 .hprob{margin:1.6rem 0 2.2rem}
 .hprob h2{margin:0 0 .8rem;color:#aeb7a5;font:700 .84rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase}
 .hprob .htags{max-width:none;margin:0;gap:.5rem}
